@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Route Desk" />
+    <meta name="format-detection" content="telephone=no, email=no, address=no" />
+    <meta name="theme-color" content="#0b1020" />
+    <title>Route Desk · 手机端入口</title>
+    <link rel="manifest" href="./manifest.json" />
+    <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
+    <link rel="icon" type="image/svg+xml" href="./icon.svg" />
+    <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png" />
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <div class="app-frame">
+      <!-- 登录门禁（开局必须登录 Route 账号） -->
+      <main id="login-gate" class="login-gate">
+        <section class="login-card" aria-label="登录 Route Desk 手机端">
+          <div class="brand-row">
+            <img src="./apple-touch-icon.png" alt="Route Desk" />
+            <div>
+              <h1 class="brand-title">Route Desk</h1>
+              <p class="brand-sub">手机端入口 · 同账号同步与代理接入</p>
+            </div>
+          </div>
+
+          <p id="login-error" class="alert alert-error" hidden></p>
+
+          <form id="login-form">
+            <div class="field">
+              <label for="login-username">Route 账号 / 邮箱</label>
+              <input
+                id="login-username"
+                name="username"
+                type="text"
+                autocomplete="username"
+                autocapitalize="none"
+                autocorrect="off"
+                spellcheck="false"
+                placeholder="输入 Route 用户名或邮箱"
+                required
+              />
+            </div>
+
+            <div class="field">
+              <label for="login-password">密码</label>
+              <input
+                id="login-password"
+                name="password"
+                type="password"
+                autocomplete="current-password"
+                placeholder="输入 Route 密码"
+                required
+              />
+            </div>
+
+            <button id="login-submit" class="btn-primary" type="submit">
+              登录并同步数据
+            </button>
+          </form>
+
+          <p class="login-foot">
+            与桌面端使用同一 Route 账号，自动同步用量、7 天额度池、账号状态与四地代理节点
+          </p>
+        </section>
+      </main>
+
+      <!-- 登录后主界面 -->
+      <div id="app-shell" class="app-shell" hidden>
+        <header class="topbar">
+          <div class="topbar-left">
+            <img class="topbar-logo" src="./apple-touch-icon.png" alt="" />
+            <div class="topbar-meta">
+              <div id="user-display" class="topbar-user">Route 账号</div>
+              <div class="sync-pill">
+                <span id="sync-dot" class="dot"></span>
+                <span id="sync-status-text">正在读取云端数据…</span>
+              </div>
+            </div>
+          </div>
+          <div class="topbar-actions">
+            <button id="refresh-all-btn" class="icon-btn" type="button">刷新</button>
+            <button id="logout-btn" class="icon-btn" type="button">退出</button>
+          </div>
+        </header>
+
+        <div id="ios-a2hs-banner" class="ios-a2hs-banner" hidden>
+          <span class="ios-a2hs-text">在 Safari 点底部「分享」→「添加到主屏幕」，即可像原生 App 一样全屏使用</span>
+          <button id="ios-a2hs-close" class="ios-a2hs-close" type="button" aria-label="关闭提示">×</button>
+        </div>
+
+        <div class="main-content">
+          <!-- Tab 1: 用量总览 -->
+          <section id="tab-overview" aria-label="用量总览"></section>
+
+          <!-- Tab 2: 账号与额度 -->
+          <section id="tab-quotas" aria-label="账号与额度" hidden></section>
+
+          <!-- Tab 3: 代理网络 -->
+          <section id="tab-proxy" aria-label="代理网络" hidden></section>
+        </div>
+
+        <nav class="bottom-nav" aria-label="主导航">
+          <button class="nav-item active" type="button" data-tab="overview">
+            <svg class="nav-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M3 13h4v8H3zM10 9h4v12h-4zM17 4h4v17h-4z"/>
+            </svg>
+            <span>总览</span>
+          </button>
+          <button class="nav-item" type="button" data-tab="quotas">
+            <svg class="nav-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="8.5" r="4"/>
+              <path d="M4.5 20a7.5 7.5 0 0 1 15 0"/>
+            </svg>
+            <span>账号额度</span>
+          </button>
+          <button class="nav-item" type="button" data-tab="proxy">
+            <svg class="nav-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="9"/>
+              <path d="M3.6 9h16.8M3.6 15h16.8M12 3a13.5 13.5 0 0 1 0 18M12 3a13.5 13.5 0 0 0 0 18"/>
+            </svg>
+            <span>代理网络</span>
+          </button>
+        </nav>
+      </div>
+    </div>
+
+    <!-- 二维码弹窗 -->
+    <div id="qr-modal" class="modal-backdrop" hidden>
+      <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="qr-title">
+        <div class="card-head">
+          <h2 id="qr-title" class="card-title">扫码导入</h2>
+          <button id="qr-close" class="icon-btn" type="button">关闭</button>
+        </div>
+        <div id="qr-box" class="qr-box"></div>
+        <p id="qr-caption" class="card-sub"></p>
+      </div>
+    </div>
+
+    <div id="toast" class="toast" hidden role="status"></div>
+
+    <script defer src="./proxy-uri.js"></script>
+    <script defer src="./qr.js"></script>
+    <script defer src="./app.js"></script>
+  </body>
+</html>
